@@ -1,0 +1,3040 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Funnel Builder Pro - Clone Any Website Instantly</title>
+    <style>
+        /* Responsive visibility classes */
+        @media (min-width: 1025px) {
+            .hide-desktop {
+                display: none !important;
+            }
+        }
+        @media (min-width: 768px) and (max-width: 1024px) {
+            .hide-tablet {
+                display: none !important;
+            }
+        }
+        @media (max-width: 767px) {
+            .hide-mobile {
+                display: none !important;
+            }
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+            min-height: 100vh;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            animation: float linear infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+        }
+
+        .container { 
+            max-width: 1200px; 
+            margin: 0 auto; 
+            padding: 20px; 
+            position: relative; 
+            z-index: 1; 
+        }
+
+        .hero {
+            text-align: center;
+            padding: 100px 20px 60px;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 25px;
+            line-height: 1.2;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradientShift 8s ease infinite;
+            background-size: 200% 200%;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .hero .subtitle {
+            font-size: 1.4rem;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 50px;
+            line-height: 1.6;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            padding: 20px 50px;
+            font-size: 1.3rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 20px 60px rgba(102, 126, 234, 0.4);
+            text-decoration: none;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .cta-button:hover::before { left: 100%; }
+        .cta-button:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 25px 70px rgba(102, 126, 234, 0.6);
+        }
+        .cta-button:active { transform: translateY(-2px) scale(1.02); }
+
+        .clone-section {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 30px;
+            padding: 60px 50px;
+            margin: 60px auto;
+            max-width: 900px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.3);
+        }
+
+        .clone-section h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .input-group { margin-bottom: 30px; }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 12px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 18px 24px;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            font-size: 1.05rem;
+            background: rgba(255, 255, 255, 0.05);
+            color: white;
+            transition: all 0.3s;
+            font-family: inherit;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: #667eea;
+            background: rgba(255, 255, 255, 0.08);
+            box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.2);
+        }
+
+        .input-group input::placeholder { color: rgba(255, 255, 255, 0.4); }
+
+        .optional-note {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.5);
+            margin-top: 8px;
+            font-style: italic;
+        }
+
+        .btn-clone {
+            width: 100%;
+            padding: 22px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 15px;
+            font-size: 1.3rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.4);
+            margin-top: 10px;
+        }
+
+        .btn-clone:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 20px 50px rgba(102, 126, 234, 0.6);
+        }
+
+        .btn-clone:disabled {
+            background: rgba(255, 255, 255, 0.1);
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .status {
+            margin-top: 25px;
+            padding: 20px;
+            border-radius: 12px;
+            display: none;
+            font-size: 1.05rem;
+            font-weight: 500;
+        }
+
+        .status.loading {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: rgba(25, 118, 210, 0.2);
+            color: #64b5f6;
+            border: 1px solid rgba(100, 181, 246, 0.3);
+        }
+
+        .status.success {
+            display: block;
+            background: rgba(76, 175, 80, 0.2);
+            color: #81c784;
+            border: 1px solid rgba(129, 199, 132, 0.3);
+        }
+
+        .status.error {
+            display: block;
+            background: rgba(244, 67, 54, 0.2);
+            color: #e57373;
+            border: 1px solid rgba(229, 115, 115, 0.3);
+        }
+
+        .spinner {
+            border: 3px solid rgba(255, 255, 255, 0.1);
+            border-top: 3px solid #667eea;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            animation: spin 1s linear infinite;
+            display: inline-block;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @media (max-width: 1024px) {
+            .hero h1 { font-size: 2.5rem; }
+            .hero .subtitle { font-size: 1.2rem; }
+        }
+
+        @media (max-width: 768px) {
+            .hero { padding: 60px 20px 40px; }
+            .hero h1 { font-size: 2rem; }
+            .hero .subtitle { font-size: 1.1rem; }
+            .cta-button { padding: 18px 40px; font-size: 1.1rem; }
+            .clone-section { padding: 40px 30px; }
+        }
+    </style>
+
+    <!-- EDITOR STYLES -->
+    <style id="editor-styles">
+        .editor-container {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 9999;
+            background: #fff;
+            color: #333;
+        }
+
+        .editor-container.active {
+            display: block;
+        }
+
+        .editor-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .editor-header h2 {
+            color: white;
+            font-size: 1.3rem;
+        }
+
+        .editor-actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .btn-action {
+            padding: 8px 16px;
+            border: 2px solid white;
+            background: transparent;
+            color: white;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .btn-action:hover {
+            background: white;
+            color: #667eea;
+        }
+
+        .btn-action.primary {
+            background: white;
+            color: #667eea;
+        }
+
+        .btn-action.primary:hover {
+            background: #f8f9fa;
+        }
+
+        .editor-body {
+            display: flex;
+            height: calc(100vh - 60px);
+        }
+
+        .editor-sidebar {
+            width: 300px;
+            border-right: 1px solid #e0e0e0;
+            overflow-y: auto;
+            background: #f8f9fa;
+        }
+
+        .sidebar-section {
+            padding: 15px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .sidebar-section h3 {
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 1rem;
+        }
+
+        .device-buttons {
+            display: flex;
+            gap: 5px;
+            margin-bottom: 10px;
+        }
+
+        .device-btn {
+            flex: 1;
+            padding: 8px;
+            border: 1px solid #667eea;
+            background: white;
+            color: #667eea;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            font-size: 0.8rem;
+        }
+
+        .device-btn.active {
+            background: #667eea;
+            color: white;
+        }
+
+        .property-group {
+            margin-bottom: 15px;
+        }
+
+        .property-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: #333;
+            font-size: 0.9rem;
+        }
+
+        .property-group input,
+        .property-group textarea,
+        .property-group select {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #e0e0e0;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            font-family: inherit;
+        }
+
+        .property-group textarea {
+            min-height: 60px;
+            resize: vertical;
+        }
+
+        .property-group input[type="color"] {
+            height: 40px;
+            cursor: pointer;
+        }
+
+        .btn-apply {
+            width: 100%;
+            padding: 10px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            margin-top: 5px;
+            transition: all 0.3s;
+        }
+
+        .btn-apply:hover {
+            background: #5568d3;
+        }
+
+        .btn-delete {
+            width: 100%;
+            padding: 10px;
+            background: #dc3545;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            margin-top: 5px;
+            transition: all 0.3s;
+        }
+
+        .btn-delete:hover {
+            background: #c82333;
+        }
+
+        .blocks-library {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+        }
+
+        .block-item {
+            background: white;
+            border: 1px solid #e0e0e0;
+            border-radius: 6px;
+            padding: 10px;
+            cursor: grab;
+            transition: all 0.3s;
+            text-align: center;
+        }
+
+        .block-item:hover {
+            border-color: #667eea;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.2);
+        }
+
+        .block-item .icon {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        }
+
+        .block-item .label {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .editor-canvas {
+            flex: 1;
+            background: #fff;
+            overflow: auto;
+            position: relative;
+        }
+
+        .canvas-wrapper {
+            padding: 15px;
+        }
+
+        .preview-frame {
+            width: 100%;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            background: white;
+            transition: all 0.3s;
+        }
+
+        .preview-frame.desktop {
+            height: 100%;
+            min-height: calc(100vh - 120px);
+        }
+
+        .preview-frame.tablet {
+            max-width: 768px;
+            margin: 0 auto;
+            height: 1024px;
+        }
+
+        .preview-frame.mobile {
+            max-width: 375px;
+            margin: 0 auto;
+            height: 667px;
+        }
+
+        @media (max-width: 1024px) {
+            .editor-body {
+                flex-direction: column;
+            }
+
+            .editor-sidebar {
+                width: 100%;
+                max-height: 300px;
+                border-right: none;
+                border-bottom: 1px solid #e0e0e0;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .editor-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .editor-actions {
+                width: 100%;
+            }
+
+            .btn-action {
+                flex: 1;
+            }
+        }
+    </style>
+
+    <!-- STYLES ÉDITEUR – exclus de l'export -->
+    <style id="editor-only-styles">
+        .editable-element {
+            outline: 2px dashed transparent !important;
+            transition: outline 0.2s ease, box-shadow 0.2s ease !important;
+            cursor: pointer !important;
+            position: relative !important;
+        }
+        
+        .editable-element:hover {
+            outline: 2px dashed #667eea !important;
+            outline-offset: 3px !important;
+            cursor: pointer !important;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1) !important;
+        }
+        
+        .editable-element.selected {
+            outline: 3px solid #667eea !important;
+            outline-offset: 3px !important;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.2) !important;
+            background: rgba(102, 126, 234, 0.02) !important;
+        }
+        
+        img.editable-element:hover,
+        img.editable-element.selected {
+            background: transparent !important;
+        }
+    </style>
+
+    <!-- STYLES POUR L'INDICATEUR DE DRAG AND DROP -->
+    <style id="drop-indicator-styles">
+        .drop-indicator {
+            position: absolute;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            border-radius: 2px;
+            z-index: 9999;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.2s ease;
+        }
+        
+        .drop-indicator.active {
+            opacity: 1;
+        }
+        
+        .drop-indicator::before {
+            content: '';
+            position: absolute;
+            left: -8px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 16px;
+            height: 16px;
+            background: #667eea;
+            border-radius: 50%;
+            box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.2);
+        }
+        
+        .drop-indicator::after {
+            content: '';
+            position: absolute;
+            right: -8px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 16px;
+            height: 16px;
+            background: #764ba2;
+            border-radius: 50%;
+            box-shadow: 0 0 0 4px rgba(118, 75, 162, 0.2);
+        }
+        
+        .drop-zone-before {
+            border-top: 3px dashed #4caf50 !important;
+            outline-offset: 5px;
+            background: rgba(76, 175, 80, 0.05) !important;
+        }
+        
+        .drop-zone-after {
+            border-bottom: 3px dashed #4caf50 !important;
+            outline-offset: 5px;
+            background: rgba(76, 175, 80, 0.05) !important;
+        }
+    </style>
+</head>
+<body>
+    <div class="particles" id="particles"></div>
+
+    <div class="container">
+        <div class="hero">
+            <h1>Perfectly Clone Any Website<br>In One Click. Edit It Instantly.<br>Launch It Free.</h1>
+            <p class="subtitle">The fastest way to perfectly clone, customize, and deploy any website on the internet.</p>
+            <button class="cta-button" onclick="document.getElementById('url-input').scrollIntoView({behavior: 'smooth', block: 'center'})">
+                <span>Clone Now</span>
+                <span>→</span>
+            </button>
+        </div>
+
+        <div class="clone-section">
+            <h2>🚀 Clone Any Website</h2>
+
+            <div class="input-group">
+                <label for="url-input">Website URL to clone</label>
+                <input type="text" id="url-input" placeholder="https://example.com" value="">
+            </div>
+
+            <div class="input-group">
+                <label for="replacement-url">🔗 Replacement Link (optional)</label>
+                <input type="url" id="replacement-url" placeholder="https://your-link.com" value="">
+                <p class="optional-note">If provided, all links and buttons on the cloned site will redirect to this URL</p>
+            </div>
+
+            <button class="btn-clone" id="clone-btn">🎯 Clone & Edit</button>
+
+            <div class="status" id="status"></div>
+        </div>
+    </div>
+
+    <!-- EDITOR INTERFACE -->
+    <div class="editor-container" id="editor-container">
+        <div class="editor-header">
+            <h2>✏️ Funnel Editor</h2>
+            <div class="editor-actions">
+                <button class="btn-action" id="btn-undo">↶ Undo</button>
+                <button class="btn-action" id="btn-redo">↷ Redo</button>
+                <button class="btn-action" id="btn-preview">👁️ Preview</button>
+                <button class="btn-action" id="btn-download">💾 Download</button>
+                <button class="btn-action" id="btn-copy-html">📋 Copy HTML</button>
+                <button class="btn-action primary" id="btn-publish">🚀 Publish Online</button>
+                <button class="btn-action" id="btn-close-editor">✕ Close</button>
+            </div>
+        </div>
+
+        <div class="editor-body">
+            <div class="editor-sidebar">
+                <div class="sidebar-section">
+                    <h3>📱 Preview</h3>
+                    <div class="device-buttons">
+                        <button class="device-btn active" data-device="desktop">🖥️</button>
+                        <button class="device-btn" data-device="tablet">📱</button>
+                        <button class="device-btn" data-device="mobile">📱</button>
+                    </div>
+                </div>
+
+                <div class="sidebar-section">
+                    <h3>➕ Add Blocks</h3>
+                    <div class="blocks-library">
+                        <div class="block-item" data-block="heading" draggable="true">
+                            <div class="icon">📝</div>
+                            <div class="label">Title</div>
+                        </div>
+                        <div class="block-item" data-block="text" draggable="true">
+                            <div class="icon">📄</div>
+                            <div class="label">Paragraph</div>
+                        </div>
+                        <div class="block-item" data-block="button" draggable="true">
+                            <div class="icon">🔘</div>
+                            <div class="label">Button</div>
+                        </div>
+                        <div class="block-item" data-block="image" draggable="true">
+                            <div class="icon">🖼️</div>
+                            <div class="label">Image</div>
+                        </div>
+                        <div class="block-item" data-block="image-link" draggable="true">
+                            <div class="icon">🔗</div>
+                            <div class="label">Clickable Image</div>
+                        </div>
+                        <div class="block-item" data-block="section" draggable="true">
+                            <div class="icon">📦</div>
+                            <div class="label">Section</div>
+                        </div>
+                        <div class="block-item" data-block="divider" draggable="true">
+                            <div class="icon">➖</div>
+                            <div class="label">Divider</div>
+                        </div>
+                        <div class="block-item" data-block="custom-html" draggable="true">
+                            <div class="icon">📄</div>
+                            <div class="label">Custom HTML</div>
+                        </div>
+                        <div class="block-item" data-block="carousel" draggable="true">
+                            <div class="icon">🎠</div>
+                            <div class="label">Image Carousel</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sidebar-section">
+                    <h3>🎯 Mode: <span id="mode-indicator">Automatic</span></h3>
+                </div>
+
+                <div class="sidebar-section" id="edit-panel">
+                    <h3>✏️ Properties</h3>
+                    <p style="color: #666; font-size: 0.9rem;">Click on an element to edit</p>
+
+                    <!-- Text Edit Panel -->
+                    <div id="text-edit-panel" style="display: none;">
+                        <div class="property-group">
+                            <label>Text content</label>
+                            <textarea id="text-content"></textarea>
+                        </div>
+                        <div class="property-group">
+                            <label>Font size (px)</label>
+                            <input type="number" id="font-size" placeholder="16">
+                        </div>
+                        <div class="property-group">
+                            <label>Text color</label>
+                            <input type="color" id="text-color" value="#000000">
+                        </div>
+                        <div class="property-group">
+                            <label>Alignment</label>
+                            <select id="text-align">
+                                <option value="left">Left</option>
+                                <option value="center">Center</option>
+                                <option value="right">Right</option>
+                                <option value="justify">Justify</option>
+                            </select>
+                        </div>
+
+                        <button class="btn-apply" id="apply-text">Apply</button>
+                        <div class="property-group">
+                            <label>📱 Device visibility</label>
+                            <div class="visibility-checkboxes">
+                                <div class="checkbox-group">
+                                    <input type="checkbox" id="text-visible-desktop" checked>
+                                    <label for="text-visible-desktop">🖥️ Desktop</label>
+                                </div>
+                                <div class="checkbox-group">
+                                    <input type="checkbox" id="text-visible-tablet" checked>
+                                    <label for="text-visible-tablet">📱 Tablet</label>
+                                </div>
+                                <div class="checkbox-group">
+                                    <input type="checkbox" id="text-visible-mobile" checked>
+                                    <label for="text-visible-mobile">📱 Mobile</label>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="btn-delete" id="delete-text">🗑️ Delete</button>
+                    </div>
+
+                    <!-- Image Edit Panel -->
+                    <div id="image-edit-panel" style="display: none;">
+                        <div class="property-group">
+                            <label>Replace image</label>
+                            <input type="file" id="image-upload" accept="image/*">
+                        </div>
+                        <div class="property-group">
+                            <label>Image URL</label>
+                            <input type="url" id="image-url" placeholder="https://...">
+                        </div>
+                        <div class="property-group">
+                            <label>Width (%)</label>
+                            <input type="number" id="image-width" placeholder="100" min="1" max="100">
+                        </div>
+                        <div class="property-group">
+                            <label>Height (px)</label>
+                            <input type="number" id="image-height" placeholder="auto">
+                        </div>
+                        <div class="property-group">
+                            <label>Alignment</label>
+                            <select id="image-align">
+                                <option value="left">Left</option>
+                                <option value="center">Center</option>
+                                <option value="right">Right</option>
+                            </select>
+                        </div>
+                        <button class="btn-apply" id="apply-image">Apply</button>
+                        <div class="property-group">
+                            <label>📱 Device visibility</label>
+                            <div class="visibility-checkboxes">
+                                <div class="checkbox-group">
+                                    <input type="checkbox" id="image-visible-desktop" checked>
+                                    <label for="image-visible-desktop">🖥️ Desktop</label>
+                                </div>
+                                <div class="checkbox-group">
+                                    <input type="checkbox" id="image-visible-tablet" checked>
+                                    <label for="image-visible-tablet">📱 Tablet</label>
+                                </div>
+                                <div class="checkbox-group">
+                                    <input type="checkbox" id="image-visible-mobile" checked>
+                                    <label for="image-visible-mobile">📱 Mobile</label>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="btn-delete" id="delete-image">🗑️ Delete</button>
+                    </div>
+
+                    <!-- Button Edit Panel -->
+                    <div id="button-edit-panel" style="display: none;">
+                        <div class="property-group">
+                            <label>Button text</label>
+                            <input type="text" id="button-text" placeholder="Click here">
+                        </div>
+                        <div class="property-group">
+                            <label>Redirect link</label>
+                            <input type="url" id="button-url" placeholder="https://...">
+                        </div>
+
+                        <div class="property-group">
+                            <label>Background type</label>
+                            <select id="button-bg-type">
+                                <option value="solid">Solid color</option>
+                                <option value="gradient">Gradient</option>
+                            </select>
+                        </div>
+
+                        <div class="property-group" id="button-solid-color-group">
+                            <label>Button color</label>
+                            <input type="color" id="button-bg-color" value="#667eea">
+                        </div>
+
+                        <div id="button-gradient-group" style="display: none;">
+                            <div class="property-group">
+                                <label>Gradient color 1</label>
+                                <input type="color" id="button-gradient-color1" value="#667eea">
+                            </div>
+                            <div class="property-group">
+                                <label>Gradient color 2</label>
+                                <input type="color" id="button-gradient-color2" value="#764ba2">
+                            </div>
+                            <div class="property-group">
+                                <label>Gradient angle (°)</label>
+                                <input type="number" id="button-gradient-angle" value="135" min="0" max="360">
+                            </div>
+                        </div>
+
+                        <div class="property-group">
+                            <label>Text color</label>
+                            <input type="color" id="button-text-color" value="#ffffff">
+                        </div>
+                        <div class="property-group">
+                            <label>Text size (px)</label>
+                            <input type="number" id="button-font-size" placeholder="16">
+                        </div>
+
+                        <div class="property-group">
+                            <label>Button width</label>
+                            <select id="button-width-type">
+                                <option value="auto">Automatic</option>
+                                <option value="full">Full width</option>
+                                <option value="custom">Custom</option>
+                            </select>
+                        </div>
+
+                        <div class="property-group" id="button-custom-width-group" style="display: none;">
+                            <label>Custom width (px or %)</label>
+                            <input type="text" id="button-custom-width" placeholder="200px or 50%">
+                        </div>
+
+                        <div class="property-group">
+                            <label>Padding (px)</label>
+                            <input type="number" id="button-padding" placeholder="15" value="15">
+                        </div>
+
+                        <div class="property-group">
+                            <label>Border Radius (px)</label>
+                            <input type="number" id="button-border-radius" placeholder="8" value="8">
+                        </div>
+
+                        <div class="property-group">
+                            <label>Icon after text</label>
+                            <select id="button-icon">
+                                <option value="">No icon</option>
+                                <option value="→">→ Right arrow</option>
+                                <option value="➜">➜ Thick arrow</option>
+                                <option value="▶">▶ Triangle</option>
+                                <option value="★">★ Star</option>
+                                <option value="✓">✓ Check</option>
+                                <option value="❤">❤ Heart</option>
+                                <option value="🚀">🚀 Rocket</option>
+                                <option value="💎">💎 Diamond</option>
+                                <option value="🔥">🔥 Fire</option>
+                                <option value="⚡">⚡ Lightning</option>
+                                <option value="🎯">🎯 Target</option>
+                            </select>
+                        </div>
+
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="button-sticky">
+                            <label for="button-sticky">📌 Sticky button at bottom of page</label>
+                        </div>
+
+                        <div class="property-group">
+                            <label>Alignment</label>
+                            <select id="button-align">
+                                <option value="left">Left</option>
+                                <option value="center">Center</option>
+                                <option value="right">Right</option>
+                            </select>
+                        </div>
+
+                        <button class="btn-apply" id="apply-button">Apply</button>
+                        <div class="property-group">
+                            <label>📱 Device visibility</label>
+                            <div class="visibility-checkboxes">
+                                <div class="checkbox-group">
+                                    <input type="checkbox" id="button-visible-desktop" checked>
+                                    <label for="button-visible-desktop">🖥️ Desktop</label>
+                                </div>
+                                <div class="checkbox-group">
+                                    <input type="checkbox" id="button-visible-tablet" checked>
+                                    <label for="button-visible-tablet">📱 Tablet</label>
+                                </div>
+                                <div class="checkbox-group">
+                                    <input type="checkbox" id="button-visible-mobile" checked>
+                                    <label for="button-visible-mobile">📱 Mobile</label>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="btn-delete" id="delete-button">🗑️ Delete</button>
+                    </div>
+
+                    <!-- Custom HTML Edit Panel -->
+                    <div id="custom-html-edit-panel" style="display: none;">
+                        <div class="property-group">
+                            <label>Custom HTML code</label>
+                            <textarea id="custom-html-content" rows="10" placeholder="<div> Your HTML code here </div>"></textarea>
+                        </div>
+                        <button class="btn-apply" id="apply-custom-html">Apply</button>
+                        <div class="property-group">
+                            <label>📱 Device visibility</label>
+                            <div class="visibility-checkboxes">
+                                <div class="checkbox-group">
+                                    <input type="checkbox" id="custom-html-visible-desktop" checked>
+                                    <label for="custom-html-visible-desktop">🖥️ Desktop</label>
+                                </div>
+                                <div class="checkbox-group">
+                                    <input type="checkbox" id="custom-html-visible-tablet" checked>
+                                    <label for="custom-html-visible-tablet">📱 Tablet</label>
+                                </div>
+                                <div class="checkbox-group">
+                                    <input type="checkbox" id="custom-html-visible-mobile" checked>
+                                    <label for="custom-html-visible-mobile">📱 Mobile</label>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="btn-delete" id="delete-custom-html">🗑️ Delete</button>
+                    </div>
+
+                    <!-- Carousel Edit Panel -->
+                    <div id="carousel-edit-panel" style="display: none;">
+                        <div class="slider-upload-section">
+                            <h4 style="color: #667eea; margin-bottom: 10px;">📤 Add images</h4>
+                            <p style="font-size: 0.85rem; color: #666; margin-bottom: 10px;">
+                                Click the button to add images (max 20)
+                            </p>
+                            
+                            <button class="btn-add-carousel-image" id="btn-add-carousel-image">
+                                ➕ Add an image
+                            </button>
+                            <input type="file" id="carousel-file-input" class="carousel-file-input" accept="image/*">
+                            
+                            <p style="font-size: 0.9rem; color: #333; font-weight: bold;">
+                                Images: <span id="carousel-count">0</span>/20
+                            </p>
+                        </div>
+
+                        <div class="slider-images-list" id="carousel-images-list">
+                            <!-- Images will be listed here -->
+                        </div>
+
+                        <button class="btn-apply" id="apply-carousel">✅ Apply changes</button>
+                        <div class="property-group">
+                            <label>📱 Device visibility</label>
+                            <div class="visibility-checkboxes">
+                                <div class="checkbox-group">
+                                    <input type="checkbox" id="carousel-visible-desktop" checked>
+                                    <label for="carousel-visible-desktop">🖥️ Desktop</label>
+                                </div>
+                                <div class="checkbox-group">
+                                    <input type="checkbox" id="carousel-visible-tablet" checked>
+                                    <label for="carousel-visible-tablet">📱 Tablet</label>
+                                </div>
+                                <div class="checkbox-group">
+                                    <input type="checkbox" id="carousel-visible-mobile" checked>
+                                    <label for="carousel-visible-mobile">📱 Mobile</label>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="btn-delete" id="delete-carousel">🗑️ Delete</button>
+                    </div>
+
+                    <!-- Style Edit Panel -->
+                    <div id="style-edit-panel" style="display: none;">
+                        <div class="property-group">
+                            <label>Background color</label>
+                            <input type="color" id="bg-color" value="#ffffff">
+                        </div>
+                        <div class="property-group">
+                            <label>Padding (px)</label>
+                            <input type="number" id="padding" placeholder="20">
+                        </div>
+                        <div class="property-group">
+                            <label>Margin (px)</label>
+                            <input type="number" id="margin" placeholder="10">
+                        </div>
+                        <div class="property-group">
+                            <label>Border Radius (px)</label>
+                            <input type="number" id="border-radius" placeholder="0">
+                        </div>
+                        <div class="property-group">
+                            <label>Width (%)</label>
+                            <input type="number" id="element-width" placeholder="100" min="1" max="100">
+                        </div>
+                        <button class="btn-apply" id="apply-style">Apply</button>
+                        <div class="property-group">
+                            <label>📱 Device visibility</label>
+                            <div class="visibility-checkboxes">
+                                <div class="checkbox-group">
+                                    <input type="checkbox" id="style-visible-desktop" checked>
+                                    <label for="style-visible-desktop">🖥️ Desktop</label>
+                                </div>
+                                <div class="checkbox-group">
+                                    <input type="checkbox" id="style-visible-tablet" checked>
+                                    <label for="style-visible-tablet">📱 Tablet</label>
+                                </div>
+                                <div class="checkbox-group">
+                                    <input type="checkbox" id="style-visible-mobile" checked>
+                                    <label for="style-visible-mobile">📱 Mobile</label>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="btn-delete" id="delete-style">🗑️ Delete</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="editor-canvas">
+                <div class="canvas-wrapper">
+                    <iframe id="preview-frame" class="preview-frame desktop"
+                        sandbox="allow-same-origin allow-scripts"></iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Particles animation
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            const particleCount = 30;
+
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                
+                const size = Math.random() * 4 + 2;
+                const startPositionX = Math.random() * 100;
+                const duration = Math.random() * 20 + 15;
+                const delay = Math.random() * 5;
+                
+                particle.style.cssText = `
+                    width: ${size}px;
+                    height: ${size}px;
+                    left: ${startPositionX}%;
+                    animation-duration: ${duration}s;
+                    animation-delay: ${delay}s;
+                `;
+                
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        createParticles();
+
+        // Editor functionality
+        let clonedHTML = '';
+        let currentURL = '';
+        let replacementURL = '';
+        let selectedElement = null;
+        let editHistory = [];
+        let historyIndex = -1;
+        let currentMode = 'text';
+        let isDropProcessing = false;
+        let carouselImages = [];
+
+        // DOM Elements
+        const urlInput = document.getElementById('url-input');
+        const replacementUrlInput = document.getElementById('replacement-url');
+        const cloneBtn = document.getElementById('clone-btn');
+        const status = document.getElementById('status');
+        const editorContainer = document.getElementById('editor-container');
+        const previewFrame = document.getElementById('preview-frame');
+        const deviceBtns = document.querySelectorAll('.device-btn');
+        const blockItems = document.querySelectorAll('.block-item');
+
+        // Initialize
+        cloneBtn.addEventListener('click', cloneSite);
+        document.getElementById('btn-download').addEventListener('click', downloadHTML);
+        document.getElementById('btn-preview').addEventListener('click', openPreview);
+        document.getElementById('btn-publish').addEventListener('click', publishFunnel);
+        document.getElementById('btn-undo').addEventListener('click', undo);
+        document.getElementById('btn-redo').addEventListener('click', redo);
+        document.getElementById('btn-close-editor').addEventListener('click', closeEditor);
+        document.getElementById('btn-copy-html').addEventListener('click', copyHTML);
+
+        // Device buttons
+        deviceBtns.forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                deviceBtns.forEach(b => b.classList.remove('active'));
+                e.target.classList.add('active');
+                const device = e.target.dataset.device;
+                previewFrame.className = `preview-frame ${device}`;
+            });
+        });
+
+        // Button type selector
+        document.getElementById('button-bg-type').addEventListener('change', function () {
+            const isGradient = this.value === 'gradient';
+            document.getElementById('button-solid-color-group').style.display = isGradient ? 'none' : 'block';
+            document.getElementById('button-gradient-group').style.display = isGradient ? 'block' : 'none';
+        });
+
+        // Button width type selector
+        document.getElementById('button-width-type').addEventListener('change', function () {
+            const isCustom = this.value === 'custom';
+            document.getElementById('button-custom-width-group').style.display = isCustom ? 'block' : 'none';
+        });
+
+        // Drag and drop
+        blockItems.forEach(item => {
+            item.addEventListener('dragstart', (e) => {
+                e.dataTransfer.setData('blockType', e.currentTarget.dataset.block);
+                e.currentTarget.classList.add('dragging');
+            });
+
+            item.addEventListener('dragend', (e) => {
+                e.currentTarget.classList.remove('dragging');
+            });
+        });
+
+        // Edit panels
+        document.getElementById('apply-text').addEventListener('click', applyTextEdit);
+        document.getElementById('delete-text').addEventListener('click', () => deleteElement());
+        document.getElementById('apply-image').addEventListener('click', applyImageEdit);
+        document.getElementById('delete-image').addEventListener('click', () => deleteElement());
+        document.getElementById('apply-button').addEventListener('click', applyButtonEdit);
+        document.getElementById('delete-button').addEventListener('click', () => deleteElement());
+        document.getElementById('apply-custom-html').addEventListener('click', applyCustomHTMLEdit);
+        document.getElementById('delete-custom-html').addEventListener('click', () => deleteElement());
+        document.getElementById('apply-carousel').addEventListener('click', applyCarouselEdit);
+        document.getElementById('delete-carousel').addEventListener('click', () => deleteElement());
+        document.getElementById('apply-style').addEventListener('click', applyStyleEdit);
+        document.getElementById('delete-style').addEventListener('click', () => deleteElement());
+        document.getElementById('image-upload').addEventListener('change', handleImageUpload);
+        
+        function closeEditor() {
+            editorContainer.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+        
+        function copyHTML() {
+            if (!clonedHTML) {
+                showStatus('error', '❌ No HTML to copy');
+                return;
+            }
+
+            const cleanedHTML = cleanHTMLForExport(clonedHTML);
+            
+            navigator.clipboard.writeText(cleanedHTML).then(() => {
+                showStatus('success', '✅ HTML code copied to clipboard!');
+            }).catch(err => {
+                const textArea = document.createElement('textarea');
+                textArea.value = cleanedHTML;
+                document.body.appendChild(textArea);
+                textArea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textArea);
+                showStatus('success', '✅ HTML code copied to clipboard!');
+            });
+        }
+
+        function openPreview() {
+            const cleanedHTML = cleanHTMLForExport(clonedHTML);
+            const blob = new Blob([cleanedHTML], { type: 'text/html' });
+            const url = URL.createObjectURL(blob);
+            window.open(url, '_blank');
+        }
+
+        async function cloneSite() {
+            const url = urlInput.value.trim();
+            replacementURL = replacementUrlInput.value.trim();
+
+            if (!url) {
+                showStatus('error', '❌ Please enter a valid URL');
+                return;
+            }
+
+            if (!url.startsWith('http://') && !url.startsWith('https://')) {
+                showStatus('error', '❌ URL must start with http:// or https://');
+                return;
+            }
+
+            currentURL = url;
+            cloneBtn.disabled = true;
+            showStatus('loading', '<div class="spinner"></div>Cloning in progress...');
+            editorContainer.classList.remove('active');
+
+            try {
+                const response = await fetch(url, {
+                    method: 'GET',
+                    headers: {
+                        'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
+                        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36'
+                    }
+                });
+
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}`);
+                }
+
+                let html = await response.text();
+                html = await processHTML(html, url);
+                clonedHTML = html;
+
+                loadIntoEditor(html);
+                showStatus('success', '✅ Website cloned successfully! You can now edit it.');
+                editorContainer.classList.add('active');
+                document.body.style.overflow = 'hidden';
+                saveToHistory();
+
+            } catch (error) {
+                if (error.message.includes('Failed to fetch') || error.message.includes('CORS')) {
+                    showStatus('error', `❌ CORS Error: CORS extension is not activated.<br><br>
+                        <strong>Check that:</strong><br>
+                        1. You have installed a CORS extension<br>
+                        2. The extension is ENABLED (click on its icon)<br>
+                        3. Reload this page after enabling the extension`);
+                } else {
+                    showStatus('error', `❌ Error: ${error.message}`);
+                }
+            } finally {
+                cloneBtn.disabled = false;
+            }
+        }
+
+        async function processHTML(html, baseUrl) {
+            const parser = new DOMParser();
+            const doc = parser.parseFromString(html, 'text/html');
+            const base = new URL(baseUrl);
+
+            let baseTag = doc.querySelector('base');
+            if (!baseTag) {
+                baseTag = doc.createElement('base');
+                baseTag.href = base.origin + base.pathname;
+                doc.head.insertBefore(baseTag, doc.head.firstChild);
+            }
+
+            const cspMetas = doc.querySelectorAll('meta[http-equiv="Content-Security-Policy"]');
+            cspMetas.forEach(meta => meta.remove());
+
+            const scripts = doc.querySelectorAll('script');
+            scripts.forEach(script => {
+                const src = script.getAttribute('src') || '';
+                const content = script.textContent || '';
+
+                if (src.includes('_next') ||
+                    src.includes('webpack') ||
+                    content.includes('__NEXT_DATA__') ||
+                    content.includes('self.__next') ||
+                    content.includes('_buildManifest')) {
+                    script.remove();
+                    return;
+                }
+
+                if (src && !src.startsWith('data:') && !src.startsWith('http')) {
+                    try {
+                        script.setAttribute('src', new URL(src, base).href);
+                    } catch (e) { }
+                }
+            });
+
+            const images = doc.querySelectorAll('img');
+            images.forEach(img => {
+                try {
+                    const src = img.getAttribute('src');
+                    if (src && !src.startsWith('data:') && !src.startsWith('http')) {
+                        img.setAttribute('src', new URL(src, base).href);
+                    }
+
+                    const srcset = img.getAttribute('srcset');
+                    if (srcset) {
+                        const newSrcset = srcset.split(',').map(item => {
+                            const [url, descriptor] = item.trim().split(/\s+/);
+                            if (url && !url.startsWith('data:') && !url.startsWith('http')) {
+                                return `${new URL(url, base).href} ${descriptor || ''}`.trim();
+                            }
+                            return item.trim();
+                        }).join(', ');
+                        img.setAttribute('srcset', newSrcset);
+                    }
+
+                    img.classList.add('editable-element');
+                    img.setAttribute('data-editable', 'image');
+                } catch (e) { }
+            });
+
+            const allElements = doc.querySelectorAll('*');
+            allElements.forEach(el => {
+                const style = el.getAttribute('style');
+                if (style && style.includes('background')) {
+                    const newStyle = style.replace(/url\(['"]?(?!data:)(?!http)([^'")\s]+)['"]?\)/gi, (match, url) => {
+                        try {
+                            return `url('${new URL(url, base).href}')`;
+                        } catch (e) {
+                            return match;
+                        }
+                    });
+                    el.setAttribute('style', newStyle);
+                }
+            });
+
+            const links = doc.querySelectorAll('link[rel="stylesheet"]');
+            for (let link of links) {
+                try {
+                    const href = link.getAttribute('href');
+                    if (href && !href.startsWith('data:')) {
+                        const absoluteUrl = new URL(href, base).href;
+                        try {
+                            const cssResponse = await fetch(absoluteUrl);
+                            let cssText = await cssResponse.text();
+                            cssText = cssText.replace(/url\(['"]?(?!data:)(?!http)([^'")\s]+)['"]?\)/gi, (match, url) => {
+                                try {
+                                    return `url('${new URL(url, new URL(absoluteUrl)).href}')`;
+                                } catch (e) {
+                                    return match;
+                                }
+                            });
+                            const style = doc.createElement('style');
+                            style.textContent = cssText;
+                            link.parentNode.replaceChild(style, link);
+                        } catch (e) {
+                            link.setAttribute('href', absoluteUrl);
+                        }
+                    }
+                } catch (e) { }
+            }
+
+            const styles = doc.querySelectorAll('style');
+            styles.forEach(style => {
+                let css = style.textContent;
+                css = css.replace(/url\(['"]?(?!data:)(?!http)([^'")\s]+)['"]?\)/gi, (match, url) => {
+                    try {
+                        return `url('${new URL(url, base).href}')`;
+                    } catch (e) {
+                        return match;
+                    }
+                });
+                style.textContent = css;
+            });
+
+            const fullWidthStyle = doc.createElement('style');
+            fullWidthStyle.textContent = `
+                html, body {
+                    margin: 0 !important;
+                    padding: 0 !important;
+                    width: 100% !important;
+                    max-width: 100% !important;
+                    overflow-x: hidden !important;
+                }
+                
+                body > * {
+                    max-width: 100% !important;
+                }
+                
+                * {
+                    box-sizing: border-box !important;
+                }
+            `;
+            doc.head.appendChild(fullWidthStyle);
+
+            const hoverStyle = doc.createElement('style');
+            hoverStyle.id = 'editor-only-styles';
+            hoverStyle.textContent = `
+                .editable-element {
+                    transition: outline 0.2s ease !important;
+                }
+                .editable-element:hover {
+                    outline: 2px dashed #667eea !important;
+                    outline-offset: 3px !important;
+                    cursor: pointer !important;
+                }
+                .editable-element.selected {
+                    outline: 3px solid #667eea !important;
+                    outline-offset: 3px !important;
+                }
+            `;
+            doc.head.appendChild(hoverStyle);
+
+            const allLinks = doc.querySelectorAll('a[href], button[onclick]');
+            allLinks.forEach(element => {
+                if (element.tagName === 'A') {
+                    const href = element.getAttribute('href');
+                    if (href && href.startsWith('#')) {
+                        return;
+                    }
+                    element.setAttribute('data-original-href', href || '');
+                    
+                    if (replacementURL) {
+                        element.setAttribute('href', replacementURL);
+                        element.setAttribute('onclick', `event.preventDefault(); event.stopPropagation(); window.location.href='${replacementURL}'; return false;`);
+                    } else {
+                        element.setAttribute('href', '#next-step');
+                        element.setAttribute('onclick', 'event.preventDefault(); event.stopPropagation(); window.location.hash="next-step"; return false;');
+                    }
+                } else if (element.tagName === 'BUTTON') {
+                    if (replacementURL) {
+                        element.setAttribute('onclick', `event.preventDefault(); event.stopPropagation(); window.location.href='${replacementURL}'; return false;`);
+                    }
+                }
+            });
+
+            const globalScript = doc.createElement('script');
+            globalScript.textContent = `
+                (function() {
+                    window.addEventListener('error', function(e) {
+                        if (e.message && (
+                            e.message.includes('__NEXT') ||
+                            e.message.includes('client-side exception') ||
+                            e.message.includes('Hydration') ||
+                            e.message.includes('webpack')
+                        )) {
+                            e.preventDefault();
+                            e.stopPropagation();
+                            return false;
+                        }
+                    }, true);
+
+                    window.addEventListener('unhandledrejection', function(e) {
+                        e.preventDefault();
+                    });
+
+                    function isInteractiveElement(element) {
+                        if (!element || element === document) return false;
+                        
+                        const className = (element.className || '').toString().toLowerCase();
+                        const interactivePatterns = ['fxc', 'fxc-btn', 'fxc-arrow', 'fxc-dot', 'fxc-thumb'];
+                        
+                        for (let pattern of interactivePatterns) {
+                            if (className.includes(pattern)) {
+                                return true;
+                            }
+                        }
+                        
+                        return false;
+                    }
+
+                    document.addEventListener('click', function(e) {
+                        let target = e.target;
+                        
+                        while (target && target !== document) {
+                            if (isInteractiveElement(target)) {
+                                return;
+                            }
+                            
+                            if (target.tagName === 'A') {
+                                const href = target.getAttribute('href');
+                                if (href && href.startsWith('#')) {
+                                    return;
+                                }
+                                if (href && !href.startsWith('#')) {
+                                    e.preventDefault();
+                                    e.stopPropagation();
+                                    window.location.href = href;
+                                    return false;
+                                }
+                            }
+                            
+                            target = target.parentElement;
+                        }
+                    }, true);
+                })();
+            `;
+            doc.body.appendChild(globalScript);
+
+            const textElements = doc.querySelectorAll('h1, h2, h3, h4, h5, h6, p, span, li, a');
+            textElements.forEach(el => {
+                if (!el.classList.contains('editable-element')) {
+                    el.classList.add('editable-element');
+                    el.setAttribute('data-editable', 'text');
+                }
+            });
+
+            const buttons = doc.querySelectorAll('button, a.btn, a[class*="button"]');
+            buttons.forEach(btn => {
+                btn.classList.add('editable-element');
+                btn.setAttribute('data-editable', 'button');
+            });
+
+            const sections = doc.querySelectorAll('div, section, article, header, footer');
+            sections.forEach(el => {
+                if (!el.classList.contains('editable-element')) {
+                    el.classList.add('editable-element');
+                    el.setAttribute('data-editable', 'style');
+                }
+            });
+
+            let viewport = doc.querySelector('meta[name="viewport"]');
+            if (!viewport) {
+                viewport = doc.createElement('meta');
+                viewport.setAttribute('name', 'viewport');
+                viewport.setAttribute('content', 'width=device-width, initial-scale=1.0');
+                doc.head.appendChild(viewport);
+            }
+
+            const comment = doc.createComment(' Clone created with Funnel Builder Pro ');
+            doc.documentElement.insertBefore(comment, doc.documentElement.firstChild);
+
+            return '<!DOCTYPE html>\n' + doc.documentElement.outerHTML;
+        }
+
+        function loadIntoEditor(html) {
+            const blob = new Blob([html], { type: 'text/html' });
+            const blobUrl = URL.createObjectURL(blob);
+            previewFrame.src = blobUrl;
+
+            previewFrame.onload = function () {
+                const iframeDoc = previewFrame.contentDocument;
+                const iframeHead = iframeDoc.head;
+                
+                const editorStyles = document.getElementById('editor-only-styles');
+                if (editorStyles) {
+                    const styleClone = editorStyles.cloneNode(true);
+                    iframeHead.appendChild(styleClone);
+                }
+                
+                // Add styles for drag and drop indicator
+                const dropIndicatorStyles = document.getElementById('drop-indicator-styles');
+                if (dropIndicatorStyles) {
+                    const styleClone = dropIndicatorStyles.cloneNode(true);
+                    styleClone.id = 'drop-indicator-styles-iframe';
+                    iframeHead.appendChild(styleClone);
+                }
+                
+                setupDragDropInIframe();
+                iframeDoc.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    handleElementClick(e);
+                });
+            };
+        }
+
+        function handleElementClick(e) {
+            const target = e.target;
+            const iframeDoc = previewFrame.contentDocument;
+
+            const prevSelected = iframeDoc.querySelector('.selected');
+            if (prevSelected) prevSelected.classList.remove('selected');
+
+            let editableElement = target;
+            let maxDepth = 10;
+            let depth = 0;
+
+            while (editableElement && !editableElement.classList.contains('editable-element') && depth < maxDepth) {
+                editableElement = editableElement.parentElement;
+                depth++;
+            }
+
+            if (!editableElement || !editableElement.classList.contains('editable-element')) {
+                editableElement = target;
+                if (!editableElement.classList.contains('editable-element')) {
+                    editableElement.classList.add('editable-element');
+                    editableElement.setAttribute('data-editable', 'style');
+                }
+            }
+
+            editableElement.classList.add('selected');
+            selectedElement = editableElement;
+
+            const tagName = editableElement.tagName.toLowerCase();
+            let detectedMode = 'style';
+
+            if (tagName === 'img') detectedMode = 'image';
+            else if (tagName === 'button' || tagName === 'a' || editableElement.classList.contains('btn')) detectedMode = 'button';
+            else if (['h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p', 'span', 'li'].includes(tagName)) detectedMode = 'text';
+            else if (editableElement.classList.contains('fxc')) detectedMode = 'carousel';
+            else if (editableElement.getAttribute('data-editable') === 'custom-html') detectedMode = 'custom-html';
+
+            currentMode = detectedMode;
+            document.getElementById('mode-indicator').textContent = {
+                text: '📝 Text',
+                image: '🖼️ Image',
+                button: '🔘 Button',
+                carousel: '🎠 Image Carousel',
+                'custom-html': '📄 Custom HTML',
+                style: '🎨 Style'
+            }[currentMode];
+
+            updateEditPanel();
+        }
+
+        function setupDragDropInIframe() {
+            const iframeDoc = previewFrame.contentDocument;
+            if (!iframeDoc) return;
+
+            // Create position indicator
+            let dropIndicator = iframeDoc.getElementById('drop-indicator');
+            if (!dropIndicator) {
+                dropIndicator = iframeDoc.createElement('div');
+                dropIndicator.id = 'drop-indicator';
+                dropIndicator.className = 'drop-indicator';
+                iframeDoc.body.appendChild(dropIndicator);
+            }
+
+            // Variables to track indicator position
+            let lastDropTarget = null;
+            let lastDropPosition = null;
+
+            // Function to update indicator position
+            function updateDropIndicator(target, position) {
+                if (!target || !dropIndicator) return;
+
+                // Hide previous indicator
+                if (lastDropTarget && lastDropTarget !== target) {
+                    lastDropTarget.classList.remove('drop-zone-before', 'drop-zone-after');
+                }
+
+                // Update indicator position
+                const rect = target.getBoundingClientRect();
+                const iframeRect = iframeDoc.body.getBoundingClientRect();
+                
+                if (position === 'before') {
+                    dropIndicator.style.top = (rect.top - iframeRect.top - 2) + 'px';
+                    target.classList.add('drop-zone-before');
+                    target.classList.remove('drop-zone-after');
+                } else {
+                    dropIndicator.style.top = (rect.bottom - iframeRect.top - 2) + 'px';
+                    target.classList.add('drop-zone-after');
+                    target.classList.remove('drop-zone-before');
+                }
+                
+                dropIndicator.style.left = (rect.left - iframeRect.left) + 'px';
+                dropIndicator.style.width = rect.width + 'px';
+                dropIndicator.classList.add('active');
+                
+                lastDropTarget = target;
+                lastDropPosition = position;
+            }
+
+            // Function to hide indicator
+            function hideDropIndicator() {
+                if (dropIndicator) {
+                    dropIndicator.classList.remove('active');
+                }
+                if (lastDropTarget) {
+                    lastDropTarget.classList.remove('drop-zone-before', 'drop-zone-after');
+                    lastDropTarget = null;
+                }
+                lastDropPosition = null;
+            }
+
+            // Dragover handler for document body
+            iframeDoc.body.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                
+                // Find closest element that can receive drop
+                let target = e.target;
+                let maxDepth = 10;
+                let depth = 0;
+                
+                while (target && !target.classList.contains('editable-element') && depth < maxDepth) {
+                    target = target.parentElement;
+                    depth++;
+                }
+                
+                if (!target || target === iframeDoc.body) {
+                    hideDropIndicator();
+                    return;
+                }
+                
+                // Determine if drop should be before or after
+                const rect = target.getBoundingClientRect();
+                const midY = rect.top + rect.height / 2;
+                const position = e.clientY < midY ? 'before' : 'after';
+                
+                updateDropIndicator(target, position);
+            });
+
+            // Dragleave handler for document body
+            iframeDoc.body.addEventListener('dragleave', (e) => {
+                if (e.target === iframeDoc.body) {
+                    hideDropIndicator();
+                }
+            });
+
+            // Handlers for editable elements
+            const editableElements = iframeDoc.querySelectorAll('.editable-element');
+            editableElements.forEach(element => {
+                element.addEventListener('dragover', (e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    
+                    // Determine if drop should be before or after
+                    const rect = element.getBoundingClientRect();
+                    const midY = rect.top + rect.height / 2;
+                    const position = e.clientY < midY ? 'before' : 'after';
+                    
+                    updateDropIndicator(element, position);
+                });
+
+                element.addEventListener('dragleave', (e) => {
+                    e.stopPropagation();
+                    // Only hide indicator if leaving all editable elements
+                    if (!e.relatedTarget || !e.relatedTarget.classList.contains('editable-element')) {
+                        hideDropIndicator();
+                    }
+                });
+
+                element.addEventListener('drop', (e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    
+                    // Get drop position
+                    const rect = element.getBoundingClientRect();
+                    const midY = rect.top + rect.height / 2;
+                    const position = e.clientY < midY ? 'before' : 'after';
+                    
+                    // Hide indicator
+                    hideDropIndicator();
+                    
+                    if (isDropProcessing) return;
+                    isDropProcessing = true;
+
+                    const blockType = e.dataTransfer.getData('blockType');
+                    if (blockType) {
+                        createAndInsertBlock(blockType, element, position);
+                    }
+
+                    setTimeout(() => {
+                        isDropProcessing = false;
+                    }, 300);
+                });
+            });
+
+            // Dragend handler to hide indicator
+            document.addEventListener('dragend', () => {
+                hideDropIndicator();
+            });
+        }
+
+        function createCarouselElement(iframeDoc) {
+            const wrapper = iframeDoc.createElement('div');
+            wrapper.style.margin = '20px auto';
+            wrapper.style.maxWidth = '860px';
+            
+            const carousel = iframeDoc.createElement('div');
+            carousel.id = 'fx-carousel-' + Date.now();
+            carousel.className = 'fxc editable-element';
+            carousel.setAttribute('data-editable', 'carousel');
+            carousel.setAttribute('aria-roledescription', 'carousel');
+            carousel.setAttribute('aria-label', 'Product images');
+            carousel.setAttribute('data-carousel-initialized', 'false');
+            carousel.tabIndex = 0;
+            
+            carousel.innerHTML = `
+                <div class="fxc-viewport">
+                    <div class="fxc-track" role="list">
+                        <div class="fxc-empty-state" style="
+                            display: flex;
+                            align-items: center;
+                            justify-content: center;
+                            height: 100%;
+                            color: #999;
+                            font-size: 1.2rem;
+                            text-align: center;
+                            padding: 40px;
+                        ">
+                            🎠 Click on this carousel to add images
+                        </div>
+                    </div>
+                </div>
+                <div class="fxc-thumbs" role="tablist" aria-label="Choose image"></div>
+            `;
+            
+            wrapper.appendChild(carousel);
+            
+            if (!iframeDoc.getElementById('fxc-styles')) {
+                const style = iframeDoc.createElement('style');
+                style.id = 'fxc-styles';
+                style.textContent = `
+                    :root{
+                        --fxc-radius:18px;
+                        --fxc-shadow:0 10px 30px rgba(0,0,0,.08);
+                        --fxc-bg:#fff;
+                        --fxc-arrow-bg:rgba(255,255,255,.65);
+                        --fxc-arrow-fg:#111;
+                        --fxc-thumb-gap:10px;
+                        --fxc-thumb-size:74px;
+                        --fxc-thumb-size-sm:40px;
+                        --fxc-thumb-ring:#111;
+                        --fxc-thumb-ring-soft:rgba(0,0,0,.12);
+                    }
+
+                    .fxc{ position:relative; max-width:860px; margin:18px auto; }
+
+                    .fxc-viewport{
+                        position: relative;
+                        aspect-ratio: 1 / 1;
+                        overflow: hidden;
+                        border-radius: var(--fxc-radius);
+                        box-shadow: var(--fxc-shadow);
+                        background: var(--fxc-bg);
+                    }
+
+                    .fxc-track{
+                        position:absolute; inset:0;
+                        display:flex; height:100%;
+                        will-change:transform; transition:transform .45s cubic-bezier(.2,.8,.2,1);
+                        touch-action:pan-y; cursor:grab;
+                    }
+                    .fxc-track.dragging{ cursor:grabbing; }
+                    .fxc-slide{ flex:0 0 100%; position:relative; }
+
+                    .fxc-img{
+                        width:100%; height:100%;
+                        object-fit:contain; object-position:center center;
+                        background:#fff; display:block; user-select:none; -webkit-user-drag:none;
+                    }
+
+                    .fxc-viewport .fxc-arrow{
+                        position:absolute; top:50%; transform:translateY(-50%);
+                        z-index:3; border:none; border-radius:999px; width:36px; height:36px;
+                        display:grid; place-items:center; background:var(--fxc-arrow-bg); color:var(--fxc-arrow-fg);
+                        box-shadow:0 4px 14px rgba(0,0,0,.10);
+                        cursor:pointer; transition:transform .2s ease, opacity .2s ease; opacity:.85;
+                    }
+                    .fxc-viewport .fxc-arrow:hover{ opacity:1; transform:translateY(-50%) scale(1.05); }
+                    .fxc-viewport .fxc-prev{ left:10px; }
+                    .fxc-viewport .fxc-next{ right:10px; }
+
+                    .fxc-thumbs{
+                        display:grid; grid-auto-flow:column; grid-auto-columns:max-content;
+                        gap:var(--fxc-thumb-gap); margin-top:12px; padding:0 4px;
+                        overflow-x:auto; -webkit-overflow-scrolling:touch; scrollbar-width:thin;
+                        mask-image: linear-gradient(90deg, transparent 0, #000 16px, #000 calc(100% - 16px), transparent 100%);
+                    }
+                    .fxc-thumb{
+                        position:relative; width:var(--fxc-thumb-size-sm); height:var(--fxc-thumb-size-sm);
+                        border-radius:12px; overflow:hidden; border:1px solid var(--fxc-thumb-ring-soft);
+                        background:#fafafa; padding:0; cursor:pointer; flex:none;
+                        transition:transform .15s ease, box-shadow .15s ease, border-color .15s ease, opacity .15s ease;
+                    }
+                    .fxc-thumb img{ width:100%; height:100%; object-fit:cover; display:block; }
+                    .fxc-thumb:focus{ outline:none; box-shadow:0 0 0 2px #0003; }
+                    .fxc-thumb:hover{ transform:translateY(-2px); }
+                    .fxc-thumb[aria-selected="true"]{ border-color:var(--fxc-thumb-ring); box-shadow:0 6px 16px rgba(0,0,0,.12); }
+                    .fxc-thumb[aria-selected="false"]{ opacity:.75; }
+
+                    @media (min-width:720px){
+                        .fxc-thumbs{
+                            justify-content:center; overflow-x:visible;
+                            grid-auto-flow:row; grid-template-columns:repeat(10, var(--fxc-thumb-size)); gap:12px;
+                        }
+                        .fxc-thumb{ width:var(--fxc-thumb-size); height:var(--fxc-thumb-size); }
+                    }
+                `;
+                iframeDoc.head.appendChild(style);
+            }
+            
+            return wrapper;
+        }
+
+        function initCarousel(root) {
+            if (!root) return;
+
+            if (root.getAttribute('data-carousel-initialized') === 'true') {
+                return;
+            }
+
+            const viewport = root.querySelector('.fxc-viewport');
+            const track   = root.querySelector('.fxc-track');
+            const btnPrev = root.querySelector('.fxc-prev');
+            const btnNext = root.querySelector('.fxc-next');
+            const thumbsC = root.querySelector('.fxc-thumbs');
+
+            if (!track) return;
+
+            // Clean old clones
+            const oldClones = track.querySelectorAll('[data-carousel-clone="true"]');
+            oldClones.forEach(clone => clone.remove());
+
+            // Get ONLY real slides
+            let slides = Array.from(track.children).filter(child => 
+                child.classList.contains('fxc-slide') && 
+                !child.hasAttribute('data-carousel-clone')
+            );
+
+            const config = { infinite: true, thresholdPx: 40 };
+
+            // Create clones ONLY if we have more than one slide
+            if (config.infinite && slides.length > 1) {
+                const first = slides[0].cloneNode(true);
+                first.setAttribute('data-carousel-clone', 'true');
+                
+                const last = slides[slides.length - 1].cloneNode(true);
+                last.setAttribute('data-carousel-clone', 'true');
+                
+                track.appendChild(first);
+                track.insertBefore(last, slides[0]);
+            }
+
+            // Now get ALL slides (with clones)
+            slides = Array.from(track.children).filter(child => child.classList.contains('fxc-slide'));
+
+            const baseIndex    = config.infinite ? 1 : 0;
+            const logicalCount = config.infinite ? slides.length - 2 : slides.length;
+            let index = baseIndex;
+
+            function xForIndex(i){ const el = slides[i]; return el ? -el.offsetLeft : 0; }
+            function currentLogical(){ return (config.infinite ? (index - 1 + logicalCount) % logicalCount : index); }
+            function goToLogical(li){ index = baseIndex + ((li % logicalCount) + logicalCount) % logicalCount; setTransform(); }
+
+            function setTransform(immediate=false){
+                if (immediate) track.style.transition = 'none';
+                track.style.transform = `translate3d(${xForIndex(index)}px,0,0)`;
+                if (immediate) requestAnimationFrame(()=> track.style.transition = '');
+                updateThumbs();
+            }
+
+            function normalizeIndex(){
+                if (!config.infinite) return;
+                const max = slides.length - 1;
+                if (index <= 0){ index = max - 1; setTransform(true); }
+                if (index >= max){ index = 1; setTransform(true); }
+            }
+
+            // Create thumbnails ONLY from REAL slides
+            const originalSlides = config.infinite ? 
+                slides.filter(slide => !slide.hasAttribute('data-carousel-clone')) : 
+                slides;
+
+            // Empty old thumbnails
+            thumbsC.innerHTML = '';
+
+            const thumbButtons = originalSlides.map((slide, i) => {
+                const img = slide.querySelector('img');
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'fxc-thumb';
+                btn.setAttribute('role','tab');
+                btn.setAttribute('aria-label', `Go to image ${i+1}`);
+                btn.innerHTML = `<img alt="" src="${img ? img.getAttribute('src') : ''}">`;
+                btn.addEventListener('click', (e)=> { e.stopPropagation(); goToLogical(i); });
+                thumbsC.appendChild(btn);
+                return btn;
+            });
+
+            function updateThumbs(){
+                const li = currentLogical();
+                thumbButtons.forEach((b, i)=> b.setAttribute('aria-selected', i===li ? 'true':'false'));
+                const active = thumbButtons[li];
+                if (!active) return;
+                if (thumbsC.scrollWidth > thumbsC.clientWidth){
+                    const box = thumbsC.getBoundingClientRect();
+                    const r   = active.getBoundingClientRect();
+                    if (r.left < box.left || r.right > box.right){
+                        const offset = (r.left + r.right)/2 - (box.left + box.right)/2;
+                        thumbsC.scrollBy({left: offset, behavior:'smooth'});
+                    }
+                }
+            }
+
+            if (btnNext) btnNext.addEventListener('click', (e)=> { e.stopPropagation(); index++; setTransform(); });
+            if (btnPrev) btnPrev.addEventListener('click', (e)=> { e.stopPropagation(); index--; setTransform(); });
+
+            let isDragging=false, startX=0, deltaX=0;
+            track.addEventListener('pointerdown', (e)=>{
+                isDragging=true; startX=e.clientX; deltaX=0;
+                track.classList.add('dragging'); track.setPointerCapture(e.pointerId);
+                track.style.transition='none';
+                e.stopPropagation();
+            });
+            track.addEventListener('pointermove', (e)=>{
+                if(!isDragging) return;
+                deltaX = e.clientX - startX;
+                const x = xForIndex(index) + deltaX;
+                track.style.transform = `translate3d(${x}px,0,0)`;
+            });
+            function endDrag(e){
+                if(!isDragging) return;
+                isDragging=false; track.classList.remove('dragging');
+                track.releasePointerCapture?.(e.pointerId);
+                track.style.transition='';
+                if(Math.abs(deltaX) > config.thresholdPx){ if(deltaX < 0) index++; else index--; }
+                setTransform();
+            }
+            track.addEventListener('pointerup', endDrag);
+            track.addEventListener('pointercancel', endDrag);
+            track.addEventListener('pointerleave', (e)=>{ if(isDragging) endDrag(e); });
+
+            root.addEventListener('keydown', (e)=>{
+                if(e.key==='ArrowRight'){ index++; setTransform(); }
+                if(e.key==='ArrowLeft'){ index--; setTransform(); }
+            });
+            root.tabIndex = 0;
+
+            const ro = new ResizeObserver(() => setTransform(true));
+            ro.observe(viewport);
+            window.addEventListener('orientationchange', () => setTransform(true));
+
+            requestAnimationFrame(()=> requestAnimationFrame(()=>{
+                setTransform(true); updateThumbs();
+            }));
+
+            track.addEventListener('transitionend', normalizeIndex);
+
+            root.setAttribute('data-carousel-initialized', 'true');
+        }
+
+        function createAndInsertBlock(blockType, referenceElement, position) {
+            const iframeDoc = previewFrame.contentDocument;
+            let newElement = null;
+
+            switch (blockType) {
+                case 'heading':
+                    newElement = iframeDoc.createElement('h2');
+                    newElement.textContent = 'New Title';
+                    newElement.style.margin = '20px 0';
+                    newElement.classList.add('editable-element');
+                    newElement.setAttribute('data-editable', 'text');
+                    break;
+
+                case 'text':
+                    newElement = iframeDoc.createElement('p');
+                    newElement.textContent = 'New paragraph. Click to edit.';
+                    newElement.style.margin = '15px 0';
+                    newElement.classList.add('editable-element');
+                    newElement.setAttribute('data-editable', 'text');
+                    break;
+
+                case 'button':
+                    newElement = iframeDoc.createElement('a');
+                    newElement.textContent = 'Click here';
+                    newElement.href = '#';
+                    newElement.style.cssText = `
+                        display: inline-block;
+                        padding: 15px 30px;
+                        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                        color: white;
+                        text-decoration: none;
+                        border-radius: 8px;
+                        margin: 15px auto;
+                        font-weight: 600;
+                        cursor: pointer;
+                        box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+                        transition: all 0.3s;
+                        text-align: center;
+                        max-width: fit-content;
+                    `;
+                    newElement.classList.add('editable-element');
+                    newElement.setAttribute('data-editable', 'button');
+
+                    const buttonWrapper = iframeDoc.createElement('div');
+                    buttonWrapper.style.cssText = 'text-align: center; margin: 15px 0;';
+                    buttonWrapper.appendChild(newElement);
+                    newElement = buttonWrapper;
+                    break;
+
+                case 'image':
+                    newElement = iframeDoc.createElement('img');
+                    newElement.src = 'https://via.placeholder.com/600x400?text=New+Image';
+                    newElement.alt = 'New image';
+                    newElement.style.cssText = 'max-width: 100%; height: auto; margin: 15px 0; display: block;';
+                    newElement.classList.add('editable-element');
+                    newElement.setAttribute('data-editable', 'image');
+                    break;
+
+                case 'image-link':
+                    newElement = iframeDoc.createElement('a');
+                    newElement.href = '#';
+                    newElement.style.cssText = 'display: inline-block; margin: 15px 0;';
+
+                    const img = iframeDoc.createElement('img');
+                    img.src = 'https://via.placeholder.com/600x400?text=Clickable+Image';
+                    img.alt = 'Clickable image';
+                    img.style.cssText = 'max-width: 100%; height: auto; display: block;';
+                    img.classList.add('editable-element');
+                    img.setAttribute('data-editable', 'image');
+
+                    newElement.appendChild(img);
+                    newElement.classList.add('editable-element');
+                    newElement.setAttribute('data-editable', 'button');
+                    break;
+
+                case 'section':
+                    newElement = iframeDoc.createElement('section');
+                    newElement.style.cssText = `
+                        background: #f8f9fa;
+                        padding: 40px;
+                        margin: 20px 0;
+                        min-height: 100px;
+                    `;
+                    newElement.textContent = 'New section - Drag elements here';
+                    newElement.classList.add('editable-element');
+                    newElement.setAttribute('data-editable', 'style');
+                    break;
+
+                case 'divider':
+                    newElement = iframeDoc.createElement('hr');
+                    newElement.style.cssText = `
+                        border: none;
+                        border-top: 2px solid #e0e0e0;
+                        margin: 30px 0;
+                    `;
+                    break;
+                    
+                case 'custom-html':
+                    newElement = iframeDoc.createElement('div');
+                    newElement.innerHTML = '<div style="padding: 20px; border: 2px dashed #ccc; text-align: center;">Custom HTML content - Click to edit</div>';
+                    newElement.style.margin = '15px 0';
+                    newElement.classList.add('editable-element');
+                    newElement.setAttribute('data-editable', 'custom-html');
+                    break;
+
+                case 'carousel':
+                    newElement = createCarouselElement(iframeDoc);
+                    break;
+            }
+
+            if (newElement) {
+                if (position === 'after' && referenceElement) {
+                    referenceElement.parentNode.insertBefore(newElement, referenceElement.nextSibling);
+                } else if (position === 'before' && referenceElement) {
+                    referenceElement.parentNode.insertBefore(newElement, referenceElement);
+                } else {
+                    iframeDoc.body.appendChild(newElement);
+                }
+
+                setTimeout(() => {
+                    setupDragDropInIframe();
+                    updateClonedHTML();
+                    saveToHistory();
+                }, 100);
+            }
+        }
+
+        function updateEditPanel() {
+            document.getElementById('text-edit-panel').style.display = 'none';
+            document.getElementById('image-edit-panel').style.display = 'none';
+            document.getElementById('button-edit-panel').style.display = 'none';
+            document.getElementById('carousel-edit-panel').style.display = 'none';
+            document.getElementById('custom-html-edit-panel').style.display = 'none';
+            document.getElementById('style-edit-panel').style.display = 'none';
+
+            if (!selectedElement) return;
+
+            const hasHideDesktop = selectedElement.classList.contains('hide-desktop');
+            const hasHideTablet = selectedElement.classList.contains('hide-tablet');
+            const hasHideMobile = selectedElement.classList.contains('hide-mobile');
+
+            if (currentMode === 'text') {
+                document.getElementById('text-edit-panel').style.display = 'block';
+                document.getElementById('text-content').value = selectedElement.textContent;
+                document.getElementById('text-visible-desktop').checked = !hasHideDesktop;
+                document.getElementById('text-visible-tablet').checked = !hasHideTablet;
+                document.getElementById('text-visible-mobile').checked = !hasHideMobile;
+
+                const computedStyle = window.getComputedStyle(selectedElement);
+                document.getElementById('font-size').value = parseInt(computedStyle.fontSize);
+                document.getElementById('text-color').value = rgbToHex(computedStyle.color);
+                document.getElementById('text-align').value = computedStyle.textAlign;
+
+            } else if (currentMode === 'image') {
+                document.getElementById('image-edit-panel').style.display = 'block';
+                document.getElementById('image-url').value = selectedElement.src || '';
+                document.getElementById('image-visible-desktop').checked = !hasHideDesktop;
+                document.getElementById('image-visible-tablet').checked = !hasHideTablet;
+                document.getElementById('image-visible-mobile').checked = !hasHideMobile;
+
+                const computedStyle = window.getComputedStyle(selectedElement);
+                const width = computedStyle.width;
+                if (width.includes('%')) {
+                    document.getElementById('image-width').value = parseInt(width);
+                }
+
+            } else if (currentMode === 'button') {
+                document.getElementById('button-edit-panel').style.display = 'block';
+                document.getElementById('button-text').value = selectedElement.textContent.replace(/[→➜▶★✓❤🚀💎🔥⚡🎯]/g, '').trim();
+                document.getElementById('button-visible-desktop').checked = !hasHideDesktop;
+                document.getElementById('button-visible-tablet').checked = !hasHideTablet;
+                document.getElementById('button-visible-mobile').checked = !hasHideMobile;
+
+                const href = selectedElement.getAttribute('href') || '';
+                document.getElementById('button-url').value = href;
+
+                const computedStyle = window.getComputedStyle(selectedElement);
+                const bg = computedStyle.background || computedStyle.backgroundColor;
+
+                if (bg.includes('gradient')) {
+                    document.getElementById('button-bg-type').value = 'gradient';
+                    document.getElementById('button-solid-color-group').style.display = 'none';
+                    document.getElementById('button-gradient-group').style.display = 'block';
+                } else {
+                    document.getElementById('button-bg-type').value = 'solid';
+                    document.getElementById('button-bg-color').value = rgbToHex(computedStyle.backgroundColor);
+                }
+
+                document.getElementById('button-text-color').value = rgbToHex(computedStyle.color);
+                document.getElementById('button-font-size').value = parseInt(computedStyle.fontSize);
+                document.getElementById('button-padding').value = parseInt(computedStyle.padding);
+                document.getElementById('button-border-radius').value = parseInt(computedStyle.borderRadius);
+
+                const position = computedStyle.position;
+                document.getElementById('button-sticky').checked = (position === 'fixed' || position === 'sticky');
+
+            } else if (currentMode === 'carousel') {
+                document.getElementById('carousel-edit-panel').style.display = 'block';
+                document.getElementById('carousel-visible-desktop').checked = !hasHideDesktop;
+                document.getElementById('carousel-visible-tablet').checked = !hasHideTablet;
+                document.getElementById('carousel-visible-mobile').checked = !hasHideMobile;
+
+                loadCarouselImages();
+
+            } else if (currentMode === 'custom-html') {
+                document.getElementById('custom-html-edit-panel').style.display = 'block';
+                
+                const hasHideDesktop = selectedElement.classList.contains('hide-desktop');
+                const hasHideTablet = selectedElement.classList.contains('hide-tablet');
+                const hasHideMobile = selectedElement.classList.contains('hide-mobile');
+                
+                document.getElementById('custom-html-visible-desktop').checked = !hasHideDesktop;
+                document.getElementById('custom-html-visible-tablet').checked = !hasHideTablet;
+                document.getElementById('custom-html-visible-mobile').checked = !hasHideMobile;
+                
+                document.getElementById('custom-html-content').value = selectedElement.innerHTML;
+                
+            } else if (currentMode === 'style') {
+                document.getElementById('style-edit-panel').style.display = 'block';
+                document.getElementById('style-visible-desktop').checked = !hasHideDesktop;
+                document.getElementById('style-visible-tablet').checked = !hasHideTablet;
+                document.getElementById('style-visible-mobile').checked = !hasHideMobile;
+
+                const computedStyle = window.getComputedStyle(selectedElement);
+                document.getElementById('bg-color').value = rgbToHex(computedStyle.backgroundColor);
+                document.getElementById('padding').value = parseInt(computedStyle.padding);
+                document.getElementById('border-radius').value = parseInt(computedStyle.borderRadius);
+            }
+        }
+
+        function setupCarouselListeners() {
+            const btnAddCarouselImage = document.getElementById('btn-add-carousel-image');
+            const carouselFileInput = document.getElementById('carousel-file-input');
+
+            if (!btnAddCarouselImage || !carouselFileInput) return;
+
+            const newBtn = btnAddCarouselImage.cloneNode(true);
+            btnAddCarouselImage.parentNode.replaceChild(newBtn, btnAddCarouselImage);
+            
+            const newInput = carouselFileInput.cloneNode(true);
+            carouselFileInput.parentNode.replaceChild(newInput, carouselFileInput);
+
+            newBtn.addEventListener('click', function() {
+                newInput.click();
+            });
+
+            newInput.addEventListener('change', function(e) {
+                handleCarouselImageUpload(e);
+            });
+        }
+
+        function loadCarouselImages() {
+            if (!selectedElement) return;
+
+            const track = selectedElement.querySelector('.fxc-track');
+            if (!track) return;
+
+            const listContainer = document.getElementById('carousel-images-list');
+            listContainer.innerHTML = '';
+
+            const emptyState = track.querySelector('.fxc-empty-state');
+            if (emptyState) {
+                carouselImages = [];
+                document.getElementById('carousel-count').textContent = '0';
+                setupCarouselListeners();
+                return;
+            }
+
+            // Load ONLY real slides (without clones)
+            const slides = Array.from(track.children).filter(child => 
+                child.classList.contains('fxc-slide') && 
+                !child.hasAttribute('data-carousel-clone')
+            );
+            
+            carouselImages = slides.map(slide => {
+                const img = slide.querySelector('img');
+                return img ? img.src : '';
+            }).filter(src => src);
+
+            document.getElementById('carousel-count').textContent = carouselImages.length;
+
+            carouselImages.forEach((src, index) => {
+                const item = document.createElement('div');
+                item.className = 'slider-image-item';
+                item.innerHTML = `
+                    <img src="${src}" alt="Image ${index + 1}">
+                    <span>Image ${index + 1}</span>
+                    <button onclick="window.removeCarouselImage(${index}); event.stopPropagation();">✕</button>
+                `;
+                listContainer.appendChild(item);
+            });
+            
+            setupCarouselListeners();
+        }
+
+        window.removeCarouselImage = function(index) {
+            if (index >= 0 && index < carouselImages.length) {
+                carouselImages.splice(index, 1);
+                updateCarouselImagesList();
+                showStatus('success', `✅ Image deleted (Remaining: ${carouselImages.length})`);
+            }
+        };
+
+        function handleCarouselImageUpload(e) {
+            const file = e.target.files[0];
+            
+            if (!file) return;
+
+            if (carouselImages.length >= 20) {
+                alert('❌ Maximum 20 images');
+                e.target.value = '';
+                return;
+            }
+
+            if (!file.type.startsWith('image/')) {
+                alert('❌ Invalid file - Select an image');
+                e.target.value = '';
+                return;
+            }
+
+            const reader = new FileReader();
+            
+            reader.onload = function(event) {
+                const dataUrl = event.target.result;
+                carouselImages.push(dataUrl);
+                
+                updateCarouselImagesList();
+                showStatus('success', `✅ Image ${carouselImages.length} added! Click "Apply changes"`);
+            };
+            
+            reader.onerror = function(error) {
+                alert('❌ File read error');
+            };
+            
+            reader.readAsDataURL(file);
+            e.target.value = '';
+        }
+
+        function updateCarouselImagesList() {
+            const listContainer = document.getElementById('carousel-images-list');
+            const countElement = document.getElementById('carousel-count');
+            
+            if (!listContainer || !countElement) return;
+            
+            countElement.textContent = carouselImages.length;
+            listContainer.innerHTML = '';
+
+            carouselImages.forEach((src, index) => {
+                const item = document.createElement('div');
+                item.className = 'slider-image-item';
+                item.innerHTML = `
+                    <img src="${src}" alt="Image ${index + 1}">
+                    <span>Image ${index + 1}</span>
+                    <button onclick="window.removeCarouselImage(${index}); event.stopPropagation();">✕</button>
+                `;
+                listContainer.appendChild(item);
+            });
+        }
+
+        function applyCarouselEdit() {
+            if (!selectedElement) {
+                alert('❌ No carousel selected');
+                return;
+            }
+            
+            if (carouselImages.length === 0) {
+                alert('❌ Add at least one image');
+                return;
+            }
+
+            const iframeDoc = previewFrame.contentDocument;
+            const viewport = selectedElement.querySelector('.fxc-viewport');
+            
+            if (!viewport) {
+                alert('❌ Invalid structure');
+                return;
+            }
+
+            // Rebuild viewport completely with ONLY real images
+            viewport.innerHTML = `
+                <div class="fxc-track" role="list">
+                    ${carouselImages.map((src, index) => `
+                        <div class="fxc-slide" role="group" aria-roledescription="slide" aria-label="${index + 1}">
+                            <img class="fxc-img" alt="Image ${index + 1}" loading="eager" decoding="async" src="${src}">
+                        </div>
+                    `).join('')}
+                </div>
+                <button class="fxc-arrow fxc-prev" aria-label="Previous image" type="button">
+                    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M15 18l-6-6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>
+                </button>
+                <button class="fxc-arrow fxc-next" aria-label="Next image" type="button">
+                    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>
+                </button>
+            `;
+
+            // Empty thumbnail container
+            const thumbsContainer = selectedElement.querySelector('.fxc-thumbs');
+            if (thumbsContainer) {
+                thumbsContainer.innerHTML = '';
+            }
+
+            const visibleDesktop = document.getElementById('carousel-visible-desktop').checked;
+            const visibleTablet = document.getElementById('carousel-visible-tablet').checked;
+            const visibleMobile = document.getElementById('carousel-visible-mobile').checked;
+            applyVisibilityClasses(selectedElement, visibleDesktop, visibleTablet, visibleMobile);
+
+            // Reset flag
+            selectedElement.setAttribute('data-carousel-initialized', 'false');
+
+            // Remove old script
+            const existingScript = selectedElement.querySelector('script[data-carousel-init]');
+            if (existingScript) existingScript.remove();
+
+            const carouselScript = iframeDoc.createElement('script');
+            carouselScript.setAttribute('data-carousel-init', 'true');
+            carouselScript.textContent = `
+(() => {
+    const root = document.currentScript.closest('.fxc');
+    if (!root) return;
+    
+    if (root.getAttribute('data-carousel-initialized') === 'true') return;
+    
+    const viewport = root.querySelector('.fxc-viewport');
+    const track = root.querySelector('.fxc-track');
+    const btnPrev = root.querySelector('.fxc-prev');
+    const btnNext = root.querySelector('.fxc-next');
+    const thumbsC = root.querySelector('.fxc-thumbs');
+    
+    // Clean old clones
+    const oldClones = track.querySelectorAll('[data-carousel-clone="true"]');
+    oldClones.forEach(clone => clone.remove());
+    
+    let slides = Array.from(track.children).filter(child => 
+        child.classList.contains('fxc-slide') && 
+        !child.hasAttribute('data-carousel-clone')
+    );
+    
+    const config = { infinite: true, thresholdPx: 40 };
+    
+    if (config.infinite && slides.length > 1) {
+        const first = slides[0].cloneNode(true);
+        first.setAttribute('data-carousel-clone', 'true');
+        const last = slides[slides.length - 1].cloneNode(true);
+        last.setAttribute('data-carousel-clone', 'true');
+        track.appendChild(first);
+        track.insertBefore(last, slides[0]);
+    }
+    
+    slides = Array.from(track.children).filter(child => child.classList.contains('fxc-slide'));
+    
+    const baseIndex = config.infinite ? 1 : 0;
+    const logicalCount = config.infinite ? slides.length - 2 : slides.length;
+    let index = baseIndex;
+    
+    function xForIndex(i){ const el = slides[i]; return el ? -el.offsetLeft : 0; }
+    function currentLogical(){ return (config.infinite ? (index - 1 + logicalCount) % logicalCount : index); }
+    function goToLogical(li){ index = baseIndex + ((li % logicalCount) + logicalCount) % logicalCount; setTransform(); }
+    
+    function setTransform(immediate=false){
+        if (immediate) track.style.transition = 'none';
+        track.style.transform = \`translate3d(\${xForIndex(index)}px,0,0)\`;
+        if (immediate) requestAnimationFrame(()=> track.style.transition = '');
+        updateThumbs();
+    }
+    
+    function normalizeIndex(){
+        if (!config.infinite) return;
+        const max = slides.length - 1;
+        if (index <= 0){ index = max - 1; setTransform(true); }
+        if (index >= max){ index = 1; setTransform(true); }
+    }
+    
+    const originalSlides = config.infinite ? 
+        slides.filter(slide => !slide.hasAttribute('data-carousel-clone')) : 
+        slides;
+    
+    thumbsC.innerHTML = '';
+    const thumbButtons = originalSlides.map((slide, i) => {
+        const img = slide.querySelector('img');
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'fxc-thumb';
+        btn.setAttribute('role','tab');
+        btn.setAttribute('aria-label', \`Go to image \${i+1}\`);
+        btn.innerHTML = \`<img alt="" src="\${img ? img.getAttribute('src') : ''}">\`;
+        btn.addEventListener('click', ()=> goToLogical(i));
+        thumbsC.appendChild(btn);
+        return btn;
+    });
+    
+    function updateThumbs(){
+        const li = currentLogical();
+        thumbButtons.forEach((b, i)=> b.setAttribute('aria-selected', i===li ? 'true':'false'));
+        const active = thumbButtons[li];
+        if (!active) return;
+        if (thumbsC.scrollWidth > thumbsC.clientWidth){
+            const box = thumbsC.getBoundingClientRect();
+            const r = active.getBoundingClientRect();
+            if (r.left < box.left || r.right > box.right){
+                const offset = (r.left + r.right)/2 - (box.left + box.right)/2;
+                thumbsC.scrollBy({left: offset, behavior:'smooth'});
+            }
+        }
+    }
+    
+    btnNext.addEventListener('click', ()=> { index++; setTransform(); });
+    btnPrev.addEventListener('click', ()=> { index--; setTransform(); });
+    
+    let isDragging=false, startX=0, deltaX=0;
+    track.addEventListener('pointerdown', (e)=>{
+        isDragging=true; startX=e.clientX; deltaX=0;
+        track.classList.add('dragging'); track.setPointerCapture(e.pointerId);
+        track.style.transition='none';
+    });
+    track.addEventListener('pointermove', (e)=>{
+        if(!isDragging) return;
+        deltaX = e.clientX - startX;
+        const x = xForIndex(index) + deltaX;
+        track.style.transform = \`translate3d(\${x}px,0,0)\`;
+    });
+    function endDrag(e){
+        if(!isDragging) return;
+        isDragging=false; track.classList.remove('dragging');
+        track.releasePointerCapture?.(e.pointerId);
+        track.style.transition='';
+        if(Math.abs(deltaX) > config.thresholdPx){ if(deltaX < 0) index++; else index--; }
+        setTransform();
+    }
+    track.addEventListener('pointerup', endDrag);
+    track.addEventListener('pointercancel', endDrag);
+    track.addEventListener('pointerleave', (e)=>{ if(isDragging) endDrag(e); });
+    
+    root.addEventListener('keydown', (e)=>{
+        if(e.key==='ArrowRight'){ index++; setTransform(); }
+        if(e.key==='ArrowLeft'){ index--; setTransform(); }
+    });
+    root.tabIndex = 0;
+    
+    const ro = new ResizeObserver(() => setTransform(true));
+    ro.observe(viewport);
+    window.addEventListener('orientationchange', () => setTransform(true));
+    
+    requestAnimationFrame(()=> requestAnimationFrame(()=>{
+        setTransform(true); updateThumbs();
+    }));
+    
+    track.addEventListener('transitionend', normalizeIndex);
+    
+    root.setAttribute('data-carousel-initialized', 'true');
+})();
+            `;
+            selectedElement.appendChild(carouselScript);
+
+            setTimeout(() => {
+                initCarousel(selectedElement);
+                updateClonedHTML();
+                saveToHistory();
+                showStatus('success', `✅ Carousel updated with ${carouselImages.length} image(s)!`);
+            }, 100);
+        }
+
+        function applyTextEdit() {
+            if (!selectedElement) return;
+
+            const newText = document.getElementById('text-content').value;
+            const fontSize = document.getElementById('font-size').value;
+            const color = document.getElementById('text-color').value;
+            const align = document.getElementById('text-align').value;
+
+            selectedElement.textContent = newText;
+
+            const visibleDesktop = document.getElementById('text-visible-desktop').checked;
+            const visibleTablet = document.getElementById('text-visible-tablet').checked;
+            const visibleMobile = document.getElementById('text-visible-mobile').checked;
+            applyVisibilityClasses(selectedElement, visibleDesktop, visibleTablet, visibleMobile);
+
+            if (fontSize) selectedElement.style.fontSize = fontSize + 'px';
+            if (color) selectedElement.style.color = color;
+            if (align) selectedElement.style.textAlign = align;
+
+            updateClonedHTML();
+            saveToHistory();
+        }
+
+        function applyImageEdit() {
+            if (!selectedElement) return;
+
+            const imageUrl = document.getElementById('image-url').value;
+            const width = document.getElementById('image-width').value;
+            const height = document.getElementById('image-height').value;
+            const align = document.getElementById('image-align').value;
+
+            if (imageUrl && imageUrl !== selectedElement.src) {
+                selectedElement.removeAttribute('srcset');
+                selectedElement.src = imageUrl;
+                
+                selectedElement.onload = function() {
+                    selectedElement.style.display = 'block';
+                };
+            }
+
+            if (width) selectedElement.style.width = width + '%';
+            if (height) selectedElement.style.height = height + 'px';
+
+            selectedElement.style.float = 'none';
+            selectedElement.style.marginLeft = '0';
+            selectedElement.style.marginRight = '0';
+
+            if (align === 'center') {
+                selectedElement.style.display = 'block';
+                selectedElement.style.marginLeft = 'auto';
+                selectedElement.style.marginRight = 'auto';
+            } else if (align === 'left') {
+                selectedElement.style.display = 'block';
+                selectedElement.style.float = 'left';
+                selectedElement.style.marginRight = '15px';
+            } else if (align === 'right') {
+                selectedElement.style.display = 'block';
+                selectedElement.style.float = 'right';
+                selectedElement.style.marginLeft = '15px';
+            }
+
+            const visibleDesktop = document.getElementById('image-visible-desktop').checked;
+            const visibleTablet = document.getElementById('image-visible-tablet').checked;
+            const visibleMobile = document.getElementById('image-visible-mobile').checked;
+            applyVisibilityClasses(selectedElement, visibleDesktop, visibleTablet, visibleMobile);
+
+            updateClonedHTML();
+            saveToHistory();
+        }
+
+        function applyButtonEdit() {
+            if (!selectedElement) return;
+
+            const buttonText = document.getElementById('button-text').value;
+            const buttonUrl = document.getElementById('button-url').value;
+            const bgType = document.getElementById('button-bg-type').value;
+            const textColor = document.getElementById('button-text-color').value;
+            const fontSize = document.getElementById('button-font-size').value;
+            const widthType = document.getElementById('button-width-type').value;
+            const customWidth = document.getElementById('button-custom-width').value;
+            const padding = document.getElementById('button-padding').value;
+            const borderRadius = document.getElementById('button-border-radius').value;
+            const icon = document.getElementById('button-icon').value;
+            const isSticky = document.getElementById('button-sticky').checked;
+            const align = document.getElementById('button-align').value;
+
+            selectedElement.textContent = buttonText + (icon ? ' ' + icon : '');
+
+            if (buttonUrl) {
+                if (selectedElement.tagName === 'A') {
+                    selectedElement.href = buttonUrl;
+                } else {
+                    selectedElement.setAttribute('onclick', `window.location.href='${buttonUrl}'`);
+                }
+            }
+
+            if (bgType === 'gradient') {
+                const color1 = document.getElementById('button-gradient-color1').value;
+                const color2 = document.getElementById('button-gradient-color2').value;
+                const angle = document.getElementById('button-gradient-angle').value;
+                selectedElement.style.background = `linear-gradient(${angle}deg, ${color1}, ${color2})`;
+            } else {
+                const bgColor = document.getElementById('button-bg-color').value;
+                selectedElement.style.background = bgColor;
+            }
+
+            if (textColor) selectedElement.style.color = textColor;
+            if (fontSize) selectedElement.style.fontSize = fontSize + 'px';
+
+            selectedElement.style.display = 'inline-block';
+            selectedElement.style.width = 'auto';
+            selectedElement.style.maxWidth = 'fit-content';
+            selectedElement.style.minWidth = 'auto';
+            selectedElement.style.float = 'none';
+
+            if (widthType === 'full') {
+                selectedElement.style.width = '100%';
+                selectedElement.style.display = 'block';
+                selectedElement.style.maxWidth = '100%';
+            } else if (widthType === 'custom' && customWidth) {
+                selectedElement.style.width = customWidth;
+                selectedElement.style.maxWidth = customWidth;
+            }
+
+            if (padding) selectedElement.style.padding = padding + 'px';
+            if (borderRadius) selectedElement.style.borderRadius = borderRadius + 'px';
+
+            if (isSticky) {
+                selectedElement.style.position = 'fixed';
+                selectedElement.style.bottom = '0';
+                selectedElement.style.left = '0';
+                selectedElement.style.right = '0';
+                selectedElement.style.zIndex = '9999';
+                selectedElement.style.margin = '0';
+                selectedElement.style.width = '100%';
+                selectedElement.style.borderRadius = '0';
+                selectedElement.style.textAlign = 'center';
+            } else {
+                selectedElement.style.position = 'relative';
+                selectedElement.style.bottom = 'auto';
+                selectedElement.style.left = 'auto';
+                selectedElement.style.right = 'auto';
+                selectedElement.style.zIndex = 'auto';
+
+                selectedElement.style.textAlign = 'center';
+
+                if (align === 'center') {
+                    selectedElement.style.marginLeft = 'auto';
+                    selectedElement.style.marginRight = 'auto';
+                    selectedElement.style.float = 'none';
+                } else if (align === 'left') {
+                    selectedElement.style.marginLeft = '0';
+                    selectedElement.style.marginRight = 'auto';
+                    selectedElement.style.float = 'left';
+                } else if (align === 'right') {
+                    selectedElement.style.marginLeft = 'auto';
+                    selectedElement.style.marginRight = '0';
+                    selectedElement.style.float = 'right';
+                }
+            }
+
+            selectedElement.style.fontWeight = '600';
+            selectedElement.style.textDecoration = 'none';
+            selectedElement.style.cursor = 'pointer';
+            selectedElement.style.transition = 'all 0.3s';
+            selectedElement.style.boxShadow = '0 4px 15px rgba(0, 0, 0, 0.2)';
+
+            const visibleDesktop = document.getElementById('button-visible-desktop').checked;
+            const visibleTablet = document.getElementById('button-visible-tablet').checked;
+            const visibleMobile = document.getElementById('button-visible-mobile').checked;
+            applyVisibilityClasses(selectedElement, visibleDesktop, visibleTablet, visibleMobile);
+
+            updateClonedHTML();
+            saveToHistory();
+        }
+
+        function applyCustomHTMLEdit() {
+            if (!selectedElement) return;
+            
+            const customHTML = document.getElementById('custom-html-content').value;
+            selectedElement.innerHTML = customHTML;
+            
+            const visibleDesktop = document.getElementById('custom-html-visible-desktop').checked;
+            const visibleTablet = document.getElementById('custom-html-visible-tablet').checked;
+            const visibleMobile = document.getElementById('custom-html-visible-mobile').checked;
+            applyVisibilityClasses(selectedElement, visibleDesktop, visibleTablet, visibleMobile);
+            
+            updateClonedHTML();
+            saveToHistory();
+            
+            showStatus('success', '✅ Custom HTML code applied successfully');
+        }
+
+        function applyStyleEdit() {
+            if (!selectedElement) return;
+
+            const bgColor = document.getElementById('bg-color').value;
+            const padding = document.getElementById('padding').value;
+            const margin = document.getElementById('margin').value;
+            const borderRadius = document.getElementById('border-radius').value;
+            const width = document.getElementById('element-width').value;
+
+            if (bgColor) selectedElement.style.backgroundColor = bgColor;
+            if (padding) selectedElement.style.padding = padding + 'px';
+            if (margin) selectedElement.style.margin = margin + 'px';
+            if (borderRadius) selectedElement.style.borderRadius = borderRadius + 'px';
+            if (width) selectedElement.style.width = width + '%';
+
+            const visibleDesktop = document.getElementById('style-visible-desktop').checked;
+            const visibleTablet = document.getElementById('style-visible-tablet').checked;
+            const visibleMobile = document.getElementById('style-visible-mobile').checked;
+            applyVisibilityClasses(selectedElement, visibleDesktop, visibleTablet, visibleMobile);
+
+            updateClonedHTML();
+            saveToHistory();
+        }
+
+        function deleteElement() {
+            if (!selectedElement) {
+                alert('❌ No element selected');
+                return;
+            }
+
+            if (confirm('Are you sure you want to delete this element?')) {
+                const elementToDelete = selectedElement;
+                selectedElement = null;
+                
+                elementToDelete.remove();
+                
+                updateEditPanel();
+                updateClonedHTML();
+                saveToHistory();
+                
+                showStatus('success', '✅ Element deleted successfully');
+            }
+        }
+
+        function handleImageUpload(e) {
+            const file = e.target.files[0];
+            if (!file || !selectedElement) return;
+
+            const reader = new FileReader();
+            reader.onload = function (event) {
+                const dataUrl = event.target.result;
+
+                selectedElement.removeAttribute('src');
+                selectedElement.removeAttribute('srcset');
+                selectedElement.style.display = 'none';
+
+                setTimeout(() => {
+                    selectedElement.src = dataUrl;
+                    selectedElement.style.display = 'block';
+                    selectedElement.style.maxWidth = '100%';
+                    selectedElement.style.height = 'auto';
+
+                    document.getElementById('image-url').value = dataUrl;
+
+                    updateClonedHTML();
+                    saveToHistory();
+                    
+                    showStatus('success', '✅ Image updated successfully');
+                }, 100);
+            };
+            reader.readAsDataURL(file);
+
+            e.target.value = '';
+        }
+
+        function applyVisibilityClasses(element, visibleDesktop, visibleTablet, visibleMobile) {
+            element.classList.remove('hide-desktop', 'hide-tablet', 'hide-mobile');
+            if (!visibleDesktop) element.classList.add('hide-desktop');
+            if (!visibleTablet) element.classList.add('hide-tablet');
+            if (!visibleMobile) element.classList.add('hide-mobile');
+        }
+
+        function updateClonedHTML() {
+            const iframeDoc = previewFrame.contentDocument;
+            clonedHTML = '<!DOCTYPE html>\n' + iframeDoc.documentElement.outerHTML;
+        }
+
+        function saveToHistory() {
+            editHistory = editHistory.slice(0, historyIndex + 1);
+            editHistory.push(clonedHTML);
+            historyIndex++;
+        }
+
+        function undo() {
+            if (historyIndex > 0) {
+                historyIndex--;
+                clonedHTML = editHistory[historyIndex];
+                loadIntoEditor(clonedHTML);
+            }
+        }
+
+        function redo() {
+            if (historyIndex < editHistory.length - 1) {
+                historyIndex++;
+                clonedHTML = editHistory[historyIndex];
+                loadIntoEditor(clonedHTML);
+            }
+        }
+
+        function downloadHTML() {
+            if (!clonedHTML) return;
+
+            const cleanedHTML = cleanHTMLForExport(clonedHTML);
+
+            const blob = new Blob([cleanedHTML], { type: 'text/html; charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            const siteName = new URL(currentURL).hostname.replace(/[^a-z0-9]/gi, '-');
+            a.download = `funnel-${siteName}-${Date.now()}.html`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+
+            showStatus('success', '✅ File downloaded successfully!');
+        }
+
+        async function publishFunnel() {
+            const nom = prompt("Site name (ex: my-store)") || "site-" + Date.now();
+            const finalHTML = cleanHTMLForExport(clonedHTML);
+
+            try {
+                const res = await fetch('http://localhost:3001/deploy', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ html: finalHTML, nom })
+                });
+
+                const data = await res.json();
+                if (data.url) {
+                    alert("✅ Published: " + data.url);
+                    window.open(data.url, '_blank');
+                } else {
+                    alert("❌ Error: " + (data.error || "Unknown"));
+                }
+            } catch (error) {
+                alert("❌ Publishing error: " + error.message);
+            }
+        }
+
+        function cleanHTMLForExport(html) {
+            const parser = new DOMParser();
+            const doc = parser.parseFromString(html, 'text/html');
+
+            const editorStyle = doc.getElementById('editor-only-styles');
+            if (editorStyle) editorStyle.remove();
+
+            const dropIndicatorStyles = doc.getElementById('drop-indicator-styles-iframe');
+            if (dropIndicatorStyles) dropIndicatorStyles.remove();
+
+            doc.querySelectorAll('.editable-element, .selected, .drop-zone').forEach(el => {
+                el.classList.remove('editable-element', 'selected', 'drop-zone');
+                el.removeAttribute('data-editable');
+                el.removeAttribute('data-carousel-initialized');
+                
+                ['outline', 'outline-offset', 'cursor', 'box-shadow'].forEach(prop => {
+                    el.style[prop] = '';
+                });
+                
+                if (!el.getAttribute('style')?.trim()) {
+                    el.removeAttribute('style');
+                }
+            });
+
+            // Remove carousel clones for export
+            doc.querySelectorAll('[data-carousel-clone="true"]').forEach(clone => clone.remove());
+
+            return '<!DOCTYPE html>\n' + doc.documentElement.outerHTML;
+        }
+
+        function rgbToHex(rgb) {
+            if (!rgb) return '#000000';
+            if (rgb.startsWith('#')) return rgb;
+            const result = rgb.match(/\d+/g);
+            if (!result) return '#000000';
+            return '#' + result.slice(0, 3).map(x => {
+                const hex = parseInt(x).toString(16);
+                return hex.length === 1 ? '0' + hex : hex;
+            }).join('');
+        }
+
+        function showStatus(type, message) {
+            status.className = `status ${type}`;
+            status.innerHTML = message;
+            
+            if (type === 'success') {
+                setTimeout(() => {
+                    status.className = 'status';
+                    status.style.display = 'none';
+                }, 3000);
+            }
+        }
+
+        console.log('✅ Funnel Builder loaded successfully!');
+    </script>
+</body>
+</html>
